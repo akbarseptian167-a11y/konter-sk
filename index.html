@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>
+Tian Finance Manager
+</title>
+
+<link
+rel="stylesheet"
+href="style.css">
+
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+<h2>
+Tian Finance
+</h2>
+
+<button onclick="show('dashboard')">
+Dashboard
+</button>
+
+<button onclick="show('kasir')">
+Kasir
+</button>
+
+<button onclick="show('sales')">
+Penjualan
+</button>
+
+<button onclick="show('saldoHistory')">
+Riwayat Saldo
+</button>
+
+<button onclick="show('close')">
+Tutup Toko
+</button>
+
+</div>
+
+<!-- CONTENT -->
+
+<div class="content">
+
+<!-- ================= DASHBOARD ================= -->
+
+<section
+id="dashboard"
+class="page active">
+
+<h2>
+Dashboard
+</h2>
+
+<div class="card">
+
+<h3>
+Saldo Saat Ini
+</h3>
+
+<p>
+Fazzpay :
+<span id="fazz">
+Rp 0,00
+</span>
+</p>
+
+<p>
+Kuota :
+<span id="kuota">
+Rp 0,00
+</span>
+</p>
+
+<p>
+Pulsa :
+<span id="pulsa">
+Rp 0,00
+</span>
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>
+Tambah Saldo
+</h3>
+
+<select id="saldoType">
+
+<option value="fazzpay">
+Fazzpay
+</option>
+
+<option value="kuota">
+Kuota
+</option>
+
+<option value="pulsa">
+Pulsa
+</option>
+
+</select>
+
+<input
+type="number"
+id="saldoNominal"
+placeholder="Nominal Tambah Saldo">
+
+<button
+onclick="tambahSaldoForm()">
+
+Tambah Saldo
+
+</button>
+
+</div>
+
+<div class="card">
+
+<h3>
+Ringkasan Penjualan
+</h3>
+
+<p>
+Total Transaksi :
+<span id="totalSales">
+0
+</span>
+</p>
+
+<p>
+Total Modal :
+<span id="dashboardModal">
+Rp 0,00
+</span>
+</p>
+
+<p>
+Total Harga Jual :
+<span id="dashboardOmset">
+Rp 0,00
+</span>
+</p>
+
+<p>
+Total Profit :
+<span id="dashboardProfit">
+Rp 0,00
+</span>
+</p>
+
+</div>
+
+</section>
+<!-- ================= KASIR ================= -->
+
+<section
+id="kasir"
+class="page">
+
+<h2>
+Kasir
+</h2>
+
+<div class="card">
+
+<label>
+Kategori
+</label>
+
+<select id="kategori">
+
+<option value="">
+Pilih Kategori
+</option>
+
+<option value="elektrik">
+Elektrik
+</option>
+
+<option value="tf">
+Transfer
+</option>
+
+<option value="voucher">
+Voucher
+</option>
+
+<option value="acc">
+ACC
+</option>
+
+<option value="esteh">
+Es Teh
+</option>
+
+</select>
+
+<label>
+Sumber Saldo Elektrik
+</label>
+
+<select id="metode">
+
+<option value="">
+Pilih Sumber Saldo
+</option>
+
+<option value="kuota">
+Saldo Kuota
+</option>
+
+<option value="pulsa">
+Saldo Pulsa
+</option>
+
+</select>
+
+<input
+id="nama"
+placeholder="Nama Produk">
+
+<input
+id="modal"
+type="number"
+placeholder="Harga Modal">
+
+<input
+id="jual"
+type="number"
+placeholder="Harga Jual">
+
+<input
+id="qty"
+type="number"
+value="1"
+placeholder="Jumlah">
+
+<button onclick="addSale()">
+
+Simpan Penjualan
+
+</button>
+
+</div>
+
+<div class="card">
+
+<h3>
+Informasi Kasir
+</h3>
+
+<p>
+• Elektrik menggunakan saldo Kuota atau Pulsa
+</p>
+
+<p>
+• Transfer menggunakan saldo Fazzpay
+</p>
+
+<p>
+• Profit dihitung otomatis
+</p>
+
+<p>
+• Data penjualan otomatis masuk ke Sheet Detail
+</p>
+
+</div>
+
+</section>
+<!-- ================= PENJUALAN ================= -->
+
+<section
+id="sales"
+class="page">
+
+<h2>
+Data Penjualan
+</h2>
+
+<div class="card">
+
+<h3>
+Ringkasan Penjualan
+</h3>
+
+<p>
+Total Transaksi :
+<span id="salesCount">
+0
+</span>
+</p>
+
+<p>
+Total Modal Keluar :
+<span id="totalModal">
+Rp 0,00
+</span>
+</p>
+
+<p>
+Total Harga Jual :
+<span id="totalOmset">
+Rp 0,00
+</span>
+</p>
+
+<p>
+Total Profit :
+<span id="totalProfit">
+Rp 0,00
+</span>
+</p>
+
+</div>
+
+<div id="salesList">
+
+<!-- DATA PENJUALAN DARI JS -->
+
+</div>
+
+</section>
+
+<!-- ================= RIWAYAT SALDO ================= -->
+
+<section
+id="saldoHistory"
+class="page">
+
+<h2>
+Riwayat Penambahan Saldo
+</h2>
+
+<div class="card">
+
+<h3>
+Data Penambahan Saldo
+</h3>
+
+<p>
+Semua saldo yang pernah ditambahkan
+akan tersimpan di sini.
+</p>
+
+</div>
+
+<div id="saldoHistoryList">
+
+<!-- DATA RIWAYAT SALDO DARI JS -->
+
+</div>
+
+</section>
+<!-- ================= TUTUP TOKO ================= -->
+
+<section
+id="close"
+class="page">
+
+<h2>
+Tutup Toko
+</h2>
+
+<div class="card">
+
+<h3>
+Rekap Akhir Hari
+</h3>
+
+<p>
+Saat tombol di bawah ditekan:
+</p>
+
+<ul>
+
+<li>
+Total transaksi dihitung
+</li>
+
+<li>
+Total modal dihitung
+</li>
+
+<li>
+Total harga jual dihitung
+</li>
+
+<li>
+Total profit dihitung
+</li>
+
+<li>
+Saldo Fazzpay dicatat
+</li>
+
+<li>
+Saldo Kuota dicatat
+</li>
+
+<li>
+Saldo Pulsa dicatat
+</li>
+
+<li>
+Data dikirim ke Sheet Summary
+</li>
+
+<li>
+Semua data penjualan dihapus
+dari aplikasi
+</li>
+
+</ul>
+
+<button
+onclick="closeStore()">
+
+🔥 Tutup Toko Sekarang
+
+</button>
+
+</div>
+
+<div class="card">
+
+<div id="result">
+
+Belum ada laporan.
+
+</div>
+
+</div>
+
+</section>
+
+</div>
+<!-- END CONTENT -->
+
+</div>
+<!-- END APP -->
+
+<script src="app.js"></script>
+
+</body>
+</html>

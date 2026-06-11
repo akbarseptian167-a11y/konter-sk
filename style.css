@@ -1,0 +1,136 @@
+body{
+  margin:0;
+  font-family:Arial;
+  background:#f5f6fa;
+}
+
+.app{
+  display:flex;
+  height:100vh;
+}
+
+.sidebar{
+  width:220px;
+  background:#111827;
+  color:white;
+  padding:20px;
+}
+
+.sidebar button{
+  width:100%;
+  margin:5px 0;
+  padding:10px;
+  background:#1f2937;
+  border:none;
+  color:white;
+  cursor:pointer;
+}
+
+.content{
+  flex:1;
+  padding:20px;
+  overflow:auto;
+}
+
+.page{display:none;}
+.active{display:block;}
+
+.card{
+  background:white;
+  padding:15px;
+  margin:10px 0;
+  border-radius:10px;
+}
+
+input,select{
+  width:100%;
+  padding:10px;
+  margin:5px 0;
+}
+
+button{
+  padding:10px;
+  background:#2563eb;
+  color:white;
+  border:none;
+  cursor:pointer;
+}
+
+.item{
+  background:white;
+  padding:10px;
+  margin:5px 0;
+  border-radius:8px;
+}
+/* =========================
+   TAMBAHAN BARU
+========================= */
+
+.sidebar h2{
+  text-align:center;
+  margin-bottom:20px;
+}
+
+.card h3{
+  margin-top:0;
+}
+
+.card p{
+  margin:8px 0;
+}
+
+.card ul{
+  padding-left:20px;
+}
+
+.card li{
+  margin:8px 0;
+}
+
+#salesList .item,
+#saldoHistoryList .item{
+  border-left:4px solid #2563eb;
+}
+
+.item button{
+  margin-top:10px;
+  background:#dc2626;
+}
+
+.item button:hover{
+  opacity:.9;
+}
+
+#result{
+  line-height:1.8;
+}
+
+#dashboardOmset,
+#dashboardProfit,
+#dashboardModal,
+#totalOmset,
+#totalProfit,
+#totalModal{
+  font-weight:bold;
+}
+
+@media(max-width:768px){
+
+  .app{
+    flex-direction:column;
+  }
+
+  .sidebar{
+    width:100%;
+    display:flex;
+    flex-wrap:wrap;
+    gap:5px;
+    box-sizing:border-box;
+  }
+
+  .sidebar button{
+    flex:1;
+    min-width:120px;
+  }
+
+}
